@@ -90,7 +90,16 @@ public class NumberTriangle {
      *
      */
     public int retrieve(String path) {
-        return -1;
+        NumberTriangle current = this;   // ← new ではなく「自分自身」からスタート
+        for (int i = 0; i < path.length(); i++) {
+            char c = path.charAt(i);
+            if (c == 'l') {
+                current = current.left;
+            } else if (c == 'r') {
+                current = current.right;
+            }
+        }
+        return current.getRoot();
     }
 
     /** Read in the NumberTriangle structure from a file.
